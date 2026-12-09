@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'HomePage.dart';
+import 'MainPageWidget.dart';
+import 'FirstPage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -104,6 +107,16 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: .center,
           children: [
+            TextButton(
+              child: Text("1ページ目に遷移する"),
+              onPressed: (){
+                // （1） 指定した画面に遷移する
+                Navigator.push(context, MaterialPageRoute(
+                  // （2） 実際に表示するページ(ウィジェット)を指定する
+                  builder: (context) => FirstPage()
+                ));
+              },
+            ),
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
